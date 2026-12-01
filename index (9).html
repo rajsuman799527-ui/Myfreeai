@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      try {
+        // MyFree AI is white-only: always light, never follow the OS dark mode.
+        document.documentElement.classList.remove('dark')
+        document.documentElement.style.colorScheme = 'light'
+        document.documentElement.dataset.themeChoice = 'light'
+        // Keep in sync with RTL_LOCALES in src/i18n/locale-config.ts.
+        const locale = localStorage.getItem('myfreeai.locale')
+        if (locale && ['ar', 'he', 'fa', 'ur'].includes(locale)) {
+          document.documentElement.dir = 'rtl'
+        }
+      } catch {
+        // Keep the initial render working if localStorage is unavailable.
+      }
+    </script>
+    <title>MyFree AI</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
