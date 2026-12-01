@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: myfreeai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/ping
+    autoDeploy: true
+    envVars:
+      # Render will ask you to type this value when you create the service.
+      - key: ENCRYPTION_KEY
+        sync: false
+        
