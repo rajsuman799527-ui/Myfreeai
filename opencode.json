@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "myfreeai/auto",
+  "provider": {
+    "myfreeai": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Myfree-ai (local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:3001/v1"
+      },
+      "models": {
+        "auto": {
+          "name": "Myfree-ai Auto Router",
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          }
+        }
+      }
+    }
+  }
+}
